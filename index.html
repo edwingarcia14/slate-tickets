@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="SPA nativa de gestión empresarial, soporte técnico y CRM corporativo con control dinámico de estados y analítica en tiempo real.">
+    <meta name="author" content="Edwin García">
+
+    <title>Slate Tickets | Soporte Técnico y Gestión de Clientes</title>
+
+    <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="dash-header">
+        <a href="#dashboard" class="link-logo" aria-current="page" aria-label="Inicio de Slate Tickets">
+            <span class="logo-text">SLATE<span class="logo-text--highlight">Tickets</span></span>
+        </a>
+
+        <nav class="header-meta" aria-label="Controles de usuario e internos">
+            <form class="header-search" role="search" id="search-form">
+                <label for="search-input" class="visually-hidden">Buscar tickets en el sistema</label>
+                <input type="search" id="search-input" class="search-input" placeholder="Buscar ticket por cliente o ID..." aria-label="Buscar tickets en el sistema">
+            </form>
+
+            <button type="button" id="open-ticket-modal-btn" class="action-btn action-btn--primary" aria-haspopup="dialog" aria-controls="ticket-dialog">
+                + Nuevo ticket
+            </button>
+
+            <section class="user-profile" aria-label="Información del agente de soporte">
+                <img src="/assets/brand/avatar.jpeg" alt="Avatar de Edwin García" class="user-avatar">
+                <span class="user-name">Edwin García</span>
+            </section>
+        </nav>
+    </header>
+
+    <main class="dash-container">
+
+        <aside class="dash-sidebar" id="sidebar-container" aria-label="Navegación principal del CRM">
+            <button type="button" class="sidebar-toggle-btn" aria-label="Colapsar menú lateral" aria-expanded="true">←</button>
+
+            <nav class="sidebar-nav" aria-label="Navegación principal del CRM">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link nav-link--active" aria-current="page">
+                            <span class="nav-icon" aria-hidden="true">🎫</span>
+                            <span class="nav-text">Tickets de Soporte</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#clientes" class="nav-link">
+                            <span class="nav-icon" aria-hidden="true">👥</span>
+                            <span class="nav-text">Clientes</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section id="spa-view-container" class="dash-main-content" aria-labelledby="main-title">
+        </section>
+
+    </main>
+
+    <dialog id="ticket-dialog" class="ticket-dialog" aria-labelledby="ticket-dialog-title">
+        <form method="dialog" id="new-ticket-form" class="ticket-form">
+            <header class="ticket-form-header">
+                <h2 id="ticket-dialog-title" class="ticket-form-title">Nuevo Ticket de Soporte</h2>
+                <button type="button" id="close-ticket-modal-btn" class="action-btn" aria-label="Cerrar ventana de nuevo ticket">✕</button>
+            </header>
+
+            <fieldset class="ticket-fieldset">
+                <legend class="visually-hidden">Datos de la incidencia</legend>
+
+                <label for="ticket-company-input" class="ticket-label">Empresa</label>
+                <input type="text" id="ticket-company-input" name="company" class="ticket-input" required placeholder="Ej. Apex Industries">
+
+                <label for="ticket-customer-input" class="ticket-label">Contacto</label>
+                <input type="text" id="ticket-customer-input" name="customerName" class="ticket-input" required placeholder="Ej. Carlos Mendoza">
+
+                <label for="ticket-subject-input" class="ticket-label">Asunto</label>
+                <input type="text" id="ticket-subject-input" name="subject" class="ticket-input" required placeholder="Ej. Latencia en webhook de pagos">
+
+                <label for="ticket-category-select" class="ticket-label">Categoría</label>
+                <select id="ticket-category-select" name="category" class="ticket-select">
+                    <option value="Integraciones">Integraciones</option>
+                    <option value="Infraestructura">Infraestructura</option>
+                    <option value="Seguridad">Seguridad</option>
+                    <option value="Finanzas">Finanzas</option>
+                    <option value="Almacenamiento">Almacenamiento</option>
+                </select>
+
+                <label for="ticket-priority-select" class="ticket-label">Prioridad</label>
+                <select id="ticket-priority-select" name="priority" class="ticket-select">
+                    <option value="Baja">Baja</option>
+                    <option value="Media" selected>Media</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Crítica">Crítica</option>
+                </select>
+            </fieldset>
+
+            <footer class="ticket-form-actions">
+                <button type="button" id="cancel-ticket-btn" class="action-btn">Cancelar</button>
+                <button type="submit" id="save-ticket-btn" class="action-btn action-btn--primary">Crear ticket</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <footer class="dash-footer">
+        <p class="footer-copyright">© 2026 SLATE&Tickets</p>
+
+        <section class="footer-author-group" aria-label="Autoría del proyecto">
+            <span class="footer-author">Desarrollado por <strong>Edwin García</strong></span>
+            <aside class="brand-aside" aria-label="Marca personal">
+                <span class="brand-wrapper">
+                    <img class="logo-brand" src="/assets/brand/logo.png" alt="Logo de Edwin García">
+                </span>
+            </aside>
+        </section>
+    </footer>
+
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>
